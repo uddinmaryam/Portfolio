@@ -2702,10 +2702,20 @@
             }),
           });
           const out = await res.json().catch(() => ({}));
-          if (!res.ok || out.success === false || out.success === "false") throw new Error(out.message || res.status);
+          const failed = !res.ok || out.success === false || out.success === "false";
+          if (failed && /activat/i.test(out.message || "")) {
+            // first submission: FormSubmit emails the site owner an activation link
+            setStatus(
+              "This form isn't switched on yet, so your message wasn't delivered. Please email <a href=\"mailto:uddiniqra@icloud.com\">uddiniqra@icloud.com</a> directly.",
+              "err",
+            );
+            return;
+          }
+          if (failed) throw new Error(out.message || res.status);
           cform.reset();
           setStatus("Brief received. Thanks! I'll get back to you soon.", "ok");
         } catch (err) {
+          console.error("Contact form error:", err);
           setStatus(
             'Couldn\'t send right now. Please email <a href="mailto:uddiniqra@icloud.com">uddiniqra@icloud.com</a> instead.',
             "err",
