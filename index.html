@@ -401,7 +401,7 @@
         border: 1px solid var(--line);
         border-radius: 8px;
         overflow: hidden;
-        max-width: 340px;
+        max-width: 270px;
         width: 100%;
         justify-self: end;
         box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.8);
@@ -430,7 +430,7 @@
       }
       .mon-screen {
         position: relative;
-        aspect-ratio: 4 / 5;
+        aspect-ratio: 9 / 16;
         background: #000;
         overflow: hidden;
       }
@@ -732,6 +732,10 @@
         flex-direction: column;
         gap: 10px;
         flex: 1;
+      }
+      .clip-client {
+        color: var(--accent);
+        font-size: 10.5px;
       }
       .clip-title {
         font-size: 19px;
@@ -1825,16 +1829,16 @@
             </div>
           </div>
 
-          <div class="monitor reveal d2" aria-label="Program monitor showing a reel edit">
+          <div class="monitor reveal d2" aria-label="Program monitor playing the Inska AI story ad">
             <div class="mon-bar mono">
               <span class="live"><span class="rec-dot"></span> Program</span>
-              <span>reel-2.mp4 · 9:16</span>
+              <span>inskaai.mp4 · 9:16</span>
             </div>
             <div class="mon-screen">
               <video
                 id="heroVid"
-                src="assets/videos/reel-2.mp4"
-                poster="assets/videos/poster-reel-2.jpg"
+                src="assets/videos/inskaai-hero.mp4"
+                poster="assets/videos/poster-inskaai.jpg"
                 autoplay
                 muted
                 loop
@@ -1897,9 +1901,45 @@
           <div class="bin" id="bin">
             <button
               class="clip reveal"
+              data-cat="short motion"
+              data-src="assets/videos/inskaai.mp4"
+              data-title="Inska AI: Home Renovation Story Ad"
+            >
+              <div class="thumb">
+                <video
+                  muted
+                  loop
+                  playsinline
+                  preload="none"
+                  poster="assets/videos/poster-inskaai.jpg"
+                  data-src="assets/videos/inskaai.mp4"
+                ></video>
+                <div class="ov top"><span>inskaai.mp4</span><span>00:43</span></div>
+                <div class="play">
+                  <svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" /></svg>
+                </div>
+                <div class="prog"></div>
+              </div>
+              <div class="clip-info">
+                <div class="clip-client mono">Client · Inska AI</div>
+                <div class="clip-title">Home Renovation Story Ad</div>
+                <span class="clip-desc">
+                  A son abroad wants to rebuild his childhood home. Told through
+                  an animated chat with his mom in Nepali, it shows the app
+                  turning a floor plan into a 3D model and ends on the brand
+                  reveal.
+                </span>
+                <div class="tags">
+                  <span class="c">Story ad</span><span>9:16</span><span>Chat animation</span>
+                </div>
+              </div>
+            </button>
+
+            <button
+              class="clip reveal d1"
               data-cat="motion short"
               data-src="assets/videos/drinks-animation.mp4"
-              data-title="Iced Coffee: Drink Animation"
+              data-title="Drink Menu Animation"
             >
               <div class="thumb">
                 <video
@@ -1919,46 +1959,15 @@
                 <div class="prog"></div>
               </div>
               <div class="clip-info">
-                <div class="clip-title">Iced Coffee: Drink Animation</div>
+                <div class="clip-client mono">Café menu · Motion design</div>
+                <div class="clip-title">Drink Menu Animation</div>
                 <span class="clip-desc">
-                  Product motion piece with flying beans, splash effects and
-                  animated type, built to stop the scroll.
+                  Three drinks (Berry Matcha, Iced Coffee, Virgin Mojito), each
+                  with its own color world, splash effects, animated titles and
+                  a tagline.
                 </span>
                 <div class="tags">
-                  <span class="c">Motion</span><span>9:16</span><span>4K</span>
-                </div>
-              </div>
-            </button>
-
-            <button
-              class="clip reveal d1"
-              data-cat="short motion"
-              data-src="assets/videos/inskaai.mp4"
-              data-title="Inskaai: Story-led Promo"
-            >
-              <div class="thumb">
-                <video
-                  muted
-                  loop
-                  playsinline
-                  preload="none"
-                  poster="assets/videos/poster-inskaai.jpg"
-                  data-src="assets/videos/inskaai.mp4"
-                ></video>
-                <div class="ov top"><span>inskaai.mp4</span><span>00:43</span></div>
-                <div class="play">
-                  <svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" /></svg>
-                </div>
-                <div class="prog"></div>
-              </div>
-              <div class="clip-info">
-                <div class="clip-title">Inskaai: Story-led Promo</div>
-                <span class="clip-desc">
-                  Narrative vertical ad told through an on-screen chat, with
-                  Nepali captions and paced motion graphics.
-                </span>
-                <div class="tags">
-                  <span class="c">Promo</span><span>9:16</span><span>1080p</span>
+                  <span class="c">Motion graphics</span><span>9:16</span><span>4K</span>
                 </div>
               </div>
             </button>
@@ -1967,7 +1976,7 @@
               class="clip reveal d2"
               data-cat="short"
               data-src="assets/videos/reel-1.mp4"
-              data-title="Reel Edit: Vertical Cut"
+              data-title="Inflancer Technology: Talking-head Reel"
             >
               <div class="thumb">
                 <video
@@ -1985,13 +1994,15 @@
                 <div class="prog"></div>
               </div>
               <div class="clip-info">
-                <div class="clip-title">Reel Edit: Vertical Cut</div>
+                <div class="clip-client mono">Client · Inflancer Technology</div>
+                <div class="clip-title">Talking-head Reel</div>
                 <span class="clip-desc">
-                  Vertical edit for Reels and TikTok, with paced cuts and
-                  on-screen captions for sound-off viewing.
+                  Nepali talking-head reel with word-highlighted captions, a
+                  cut-out subject outline, punch-in zooms and a meme insert to
+                  reset attention midway.
                 </span>
                 <div class="tags">
-                  <span class="c">Reel</span><span>9:16</span><span>CapCut</span>
+                  <span class="c">Reel</span><span>9:16</span><span>Captions</span>
                 </div>
               </div>
             </button>
@@ -2000,7 +2011,7 @@
               class="clip reveal d3"
               data-cat="short"
               data-src="assets/videos/reel-2.mp4"
-              data-title="Reel Edit: Quick Cut"
+              data-title="Inska AI: Logo Reveal"
             >
               <div class="thumb">
                 <video
@@ -2008,7 +2019,7 @@
                   loop
                   playsinline
                   preload="none"
-                  poster="assets/videos/poster-reel-2.jpg"
+                  poster="assets/videos/poster-reel-2-billboard.jpg"
                   data-src="assets/videos/reel-2.mp4"
                 ></video>
                 <div class="ov top"><span>reel-2.mp4</span><span>00:09</span></div>
@@ -2018,13 +2029,15 @@
                 <div class="prog"></div>
               </div>
               <div class="clip-info">
-                <div class="clip-title">Reel Edit: Quick Cut</div>
+                <div class="clip-client mono">Client · Inska AI</div>
+                <div class="clip-title">Logo Reveal Montage</div>
                 <span class="clip-desc">
-                  Fast, punchy cut designed to hook attention in the first
-                  second.
+                  A 9-second rapid-fire montage that places the logo on a
+                  browser tab, a street billboard, carved stone, a tote bag
+                  and an app icon.
                 </span>
                 <div class="tags">
-                  <span class="c">Reel</span><span>9:16</span><span>CapCut</span>
+                  <span class="c">Brand</span><span>9:16</span><span>Mockups</span>
                 </div>
               </div>
             </button>
@@ -2033,7 +2046,7 @@
               class="clip wide reveal"
               data-cat="long"
               data-src="assets/videos/edit-1.mp4"
-              data-title="Landscape Edit: Full Cut"
+              data-title="Inska AI: Product Walkthrough"
             >
               <div class="thumb">
                 <video
@@ -2051,15 +2064,17 @@
                 <div class="prog"></div>
               </div>
               <div class="clip-info">
-                <div class="mono" style="color: var(--accent)">Long-form · 16:9</div>
-                <div class="clip-title">Landscape Edit: Full Cut</div>
+                <div class="clip-client mono">Client · Inska AI · Long-form</div>
+                <div class="clip-title">Product Walkthrough</div>
                 <span class="clip-desc">
-                  Longer horizontal edit with layered transitions, motion
-                  effects and color correction across a full narrative arc.
+                  Screen-recorded demo cut into a clear story: find the site,
+                  describe a building in one sentence, pick the number of
+                  bedrooms, watch the 3D model generate, then swap materials.
+                  Zooms guide the eye to each click.
                 </span>
                 <div class="tags">
-                  <span class="c">Full edit</span><span>16:9</span
-                  ><span>Color</span><span>Transitions</span>
+                  <span class="c">Product demo</span><span>16:9</span
+                  ><span>Screen recording</span><span>Zooms</span>
                 </div>
               </div>
             </button>
