@@ -1506,42 +1506,169 @@
         font-size: 18px;
         max-width: 560px;
       }
-      .slate-grid {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-      }
-      @media (max-width: 640px) {
-        .slate-grid {
-          grid-template-columns: 1fr 1fr;
-        }
-      }
-      .slate-cell {
-        padding: 16px 20px;
-        border-right: 2px solid var(--line-2);
+      /* contact form */
+      .cform {
         border-bottom: 2px solid var(--line-2);
       }
-      .slate-cell:nth-child(4n) {
-        border-right: 0;
+      .cgrid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
       }
       @media (max-width: 640px) {
-        .slate-cell:nth-child(2n) {
-          border-right: 0;
+        .cgrid {
+          grid-template-columns: 1fr;
         }
       }
-      .slate-cell .mono {
+      .cfield {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 18px 24px;
+        border: 0;
+        border-bottom: 2px solid var(--line-2);
+        min-width: 0;
+      }
+      .cgrid .cfield:first-child {
+        border-right: 2px solid var(--line-2);
+      }
+      @media (max-width: 640px) {
+        .cgrid .cfield:first-child {
+          border-right: 0;
+        }
+        .cfield {
+          padding: 16px 18px;
+        }
+      }
+      .cfield > .mono,
+      .cfield legend {
         color: var(--dim);
         font-size: 10.5px;
       }
-      .slate-cell .v {
-        margin-top: 6px;
-        font-weight: 700;
+      .cfield legend {
+        float: left;
+        width: 100%;
+        margin-bottom: 10px;
+      }
+      .cfield input,
+      .cfield textarea {
+        font: inherit;
         font-size: 17px;
+        font-weight: 600;
+        color: var(--text);
+        background: transparent;
+        border: 0;
+        outline: 0;
+        padding: 4px 0;
+        resize: vertical;
+        width: 100%;
+      }
+      .cfield textarea {
+        font-weight: 400;
+        font-size: 16px;
+        line-height: 1.5;
+      }
+      .cfield input::placeholder,
+      .cfield textarea::placeholder {
+        color: var(--dim);
+        font-weight: 400;
+      }
+      .cfield:focus-within {
+        background: rgba(255, 90, 31, 0.05);
+        box-shadow: inset 3px 0 0 var(--accent);
+      }
+      .cfield.invalid {
+        box-shadow: inset 3px 0 0 var(--rec);
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        clear: both;
+      }
+      .chips label {
+        cursor: pointer;
+      }
+      .chips input {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+      }
+      .chips span {
+        display: inline-block;
+        font-family: var(--mono);
+        font-size: 11.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        padding: 8px 13px;
+        border: 1px solid var(--line-2);
+        border-radius: 20px;
+        color: var(--muted);
+        transition:
+          background 0.2s,
+          color 0.2s,
+          border-color 0.2s;
+      }
+      .chips label:hover span {
+        color: var(--text);
+        border-color: var(--muted);
+      }
+      .chips input:checked + span {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #0c0c0e;
+        font-weight: 700;
+      }
+      .chips input:focus-visible + span {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+      .honey {
+        position: absolute;
+        left: -9999px;
+      }
+      .csend {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        flex-wrap: wrap;
+        padding: 22px 24px 26px;
+      }
+      .csend .btn .rec-dot {
+        background: #0c0c0e;
+        box-shadow: none;
+        animation: none;
+      }
+      .csend .btn[disabled] {
+        opacity: 0.6;
+        cursor: progress;
+      }
+      .cstatus {
+        color: var(--muted);
+        text-transform: none;
+        letter-spacing: 0;
+        font-size: 12.5px;
+      }
+      .cstatus.ok {
+        color: var(--clip-a);
+      }
+      .cstatus.err {
+        color: var(--rec);
+      }
+      .cstatus a {
+        color: var(--text);
+        text-decoration: underline;
       }
       .slate-cta {
-        padding: 28px 32px 32px;
+        padding: 22px 24px 26px;
         display: flex;
+        align-items: center;
         gap: 12px;
         flex-wrap: wrap;
+      }
+      .slate-meta {
+        color: var(--dim);
+        font-size: 11px;
+        margin-right: auto;
       }
       .colophon {
         max-width: 860px;
@@ -1772,7 +1899,7 @@
           <a href="#process">Process</a>
           <a href="#contact">Contact</a>
         </nav>
-        <a class="btn btn-accent btn-sm btn-hire" href="mailto:uddiniqra@icloud.com"
+        <a class="btn btn-accent btn-sm btn-hire" href="#contact"
           >Hire me</a
         >
         <button
@@ -1811,7 +1938,7 @@
                   <path d="M2 1l9 5-9 5z" /></svg
                 >Watch my work</a
               >
-              <a class="btn" href="mailto:uddiniqra@icloud.com">Email Iqra</a>
+              <a class="btn" href="#contact">Hire me</a>
             </div>
             <div class="hero-stats reveal d3">
               <div>
@@ -2412,32 +2539,45 @@
               <div class="sec-label mono">Contact <span class="tc">· End slate</span></div>
               <h2>That's a <span class="out">wrap.</span></h2>
               <p>
-                Got footage that needs a story? Send me the brief and let's
-                cut something great together.
+                Got footage that needs a story? Send me the brief below and
+                let's cut something great together.
               </p>
             </div>
-            <div class="slate-grid">
-              <div class="slate-cell">
-                <div class="mono">Prod.</div>
-                <div class="v">Your next video</div>
+            <form class="cform" id="cform" novalidate>
+              <div class="cgrid">
+                <label class="cfield">
+                  <span class="mono">Name</span>
+                  <input name="name" type="text" autocomplete="name" placeholder="Your name" required />
+                </label>
+                <label class="cfield">
+                  <span class="mono">Email</span>
+                  <input name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+                </label>
               </div>
-              <div class="slate-cell">
-                <div class="mono">Editor</div>
-                <div class="v">Iqra Uddin</div>
+              <fieldset class="cfield ctype">
+                <legend class="mono">Project type</legend>
+                <div class="chips">
+                  <label><input type="radio" name="project" value="Reels / short-form" checked /><span>Reels / short-form</span></label>
+                  <label><input type="radio" name="project" value="Motion graphics" /><span>Motion graphics</span></label>
+                  <label><input type="radio" name="project" value="Lecture / long-form" /><span>Lecture / long-form</span></label>
+                  <label><input type="radio" name="project" value="Graphic design" /><span>Graphic design</span></label>
+                  <label><input type="radio" name="project" value="Other" /><span>Other</span></label>
+                </div>
+              </fieldset>
+              <label class="cfield">
+                <span class="mono">Brief</span>
+                <textarea name="message" rows="5" placeholder="What are we making? Footage, length, platform, deadline…" required></textarea>
+              </label>
+              <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+              <div class="csend">
+                <button class="btn btn-accent" type="submit" id="csubmit">
+                  <span class="rec-dot" aria-hidden="true"></span> Send brief
+                </button>
+                <p class="cstatus mono" id="cstatus" role="status" aria-live="polite"></p>
               </div>
-              <div class="slate-cell">
-                <div class="mono">Location</div>
-                <div class="v">Nepal</div>
-              </div>
-              <div class="slate-cell">
-                <div class="mono">Date</div>
-                <div class="v" id="slateDate">2026</div>
-              </div>
-            </div>
+            </form>
             <div class="slate-cta">
-              <a class="btn btn-accent" href="mailto:uddiniqra@icloud.com"
-                >uddiniqra@icloud.com</a
-              >
+              <span class="mono slate-meta">Editor: Iqra Uddin · Nepal · <span id="slateDate">2026</span></span>
               <a
                 class="btn"
                 href="https://www.linkedin.com/in/iqra-uddin-7b4703422/"
@@ -2514,6 +2654,70 @@
         day: "2-digit",
         month: "short",
         year: "numeric",
+      });
+
+      /* ---- contact form (delivered to Iqra's inbox via FormSubmit) ---- */
+      const cform = document.getElementById("cform");
+      const cstatus = document.getElementById("cstatus");
+      const csubmit = document.getElementById("csubmit");
+      const FORM_ENDPOINT = "https://formsubmit.co/ajax/uddiniqra@icloud.com";
+      const setStatus = (msg, cls = "") => {
+        cstatus.className = "cstatus mono " + cls;
+        cstatus.innerHTML = msg;
+      };
+      cform.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        let firstBad = null;
+        cform.querySelectorAll("input[required], textarea[required]").forEach((el) => {
+          const bad = !el.value.trim() || !el.checkValidity();
+          el.closest(".cfield").classList.toggle("invalid", bad);
+          if (bad && !firstBad) firstBad = el;
+        });
+        if (firstBad) {
+          setStatus(
+            firstBad.name === "email" && firstBad.value.trim()
+              ? "That email address doesn't look right."
+              : "Please fill in your name, email and brief.",
+            "err",
+          );
+          firstBad.focus();
+          return;
+        }
+        const data = Object.fromEntries(new FormData(cform));
+        if (data._honey) return; // bot
+        csubmit.disabled = true;
+        setStatus("Sending…");
+        try {
+          const res = await fetch(FORM_ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({
+              name: data.name,
+              email: data.email,
+              project: data.project,
+              message: data.message,
+              _replyto: data.email,
+              _subject: `New brief from ${data.name}: ${data.project}`,
+              _template: "table",
+            }),
+          });
+          const out = await res.json().catch(() => ({}));
+          if (!res.ok || out.success === false || out.success === "false") throw new Error(out.message || res.status);
+          cform.reset();
+          setStatus("Brief received. Thanks! I'll get back to you soon.", "ok");
+        } catch (err) {
+          setStatus(
+            'Couldn\'t send right now. Please email <a href="mailto:uddiniqra@icloud.com">uddiniqra@icloud.com</a> instead.',
+            "err",
+          );
+        } finally {
+          csubmit.disabled = false;
+        }
+      });
+      cform.addEventListener("input", (e) => {
+        const f = e.target.closest(".cfield");
+        if (f && f.classList.contains("invalid") && e.target.checkValidity() && e.target.value.trim())
+          f.classList.remove("invalid");
       });
 
       /* ---- mobile menu ---- */
