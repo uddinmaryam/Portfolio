@@ -924,6 +924,35 @@
         }
       }
 
+      .poster-piece {
+        display: grid;
+        grid-template-columns: minmax(220px, 380px) 1fr;
+        gap: clamp(28px, 5vw, 64px);
+        align-items: center;
+        margin-top: 72px;
+        padding-top: 56px;
+        border-top: 1px solid var(--line);
+      }
+      .poster-piece .frame {
+        width: 100%;
+      }
+      .poster-piece h3 {
+        font-size: clamp(26px, 3.4vw, 38px);
+        margin: 10px 0 16px;
+      }
+      .poster-piece p {
+        color: var(--muted);
+        max-width: 520px;
+      }
+      @media (max-width: 720px) {
+        .poster-piece {
+          grid-template-columns: 1fr;
+        }
+        .poster-piece .frame {
+          max-width: 380px;
+        }
+      }
+
       .lightbox {
         position: fixed;
         inset: 0;
@@ -956,6 +985,9 @@
       }
       .lb-nav:hover {
         border-color: var(--text);
+      }
+      .lb-nav[hidden] {
+        display: none;
       }
       .lb-prev {
         left: 14px;
@@ -2219,11 +2251,12 @@
               <div class="sec-label mono">
                 Graphic design <span class="tc">· Stills</span>
               </div>
-              <h2>Brand <span class="out">carousel</span></h2>
+              <h2>Carousels &amp; <span class="out">posters</span></h2>
             </div>
             <p class="sec-sub reveal d1">
-              A 6-slide Instagram carousel for a web development brand. Click
-              any frame to view it full size.
+              A 6-slide Instagram carousel for a web development brand and an
+              event poster for a restaurant. Click any frame to view it full
+              size.
             </p>
           </div>
         </div>
@@ -2289,6 +2322,28 @@
               warm cinematic palette, a brush-stroke highlight system, and
               matching iconography on every slide.
             </p>
+          </div>
+
+          <div class="poster-piece reveal" data-gallery>
+            <button class="frame" data-i="0">
+              <span class="fnum">POSTER</span
+              ><img
+                src="assets/posters/ghazal-night.jpg"
+                alt="Ghazal Night event poster for Mandala Restaurant: a five-piece band on stage between red curtains and glowing lanterns, with a 30% off food and drinks badge"
+                loading="lazy"
+              />
+            </button>
+            <div>
+              <div class="sec-label mono">Event poster · Instagram 4:5</div>
+              <h3>Ghazal Night</h3>
+              <p>
+                A promo poster for a live ghazal evening at Mandala Restaurant.
+                Deep maroon and gold set the mood: velvet stage curtains,
+                hanging lanterns and an illustrated five-piece band, with a
+                calligraphic title, the date and venue kept easy to scan, and a
+                gold "30% off" seal to drive bookings.
+              </p>
+            </div>
           </div>
         </div>
       </section>
@@ -2848,21 +2903,26 @@
       });
 
       /* ---- lightbox ---- */
-      const frames = [...document.querySelectorAll(".frame")];
+      // Each gallery (the carousel strip, the poster) pages through its own frames only.
       const lb = document.getElementById("lightbox");
       const lbImg = document.getElementById("lbImg");
       let lbIndex = 0;
+      let frames = [];
       function showSlide(i) {
+        const single = frames.length < 2;
+        document.getElementById("lbPrev").hidden = single;
+        document.getElementById("lbNext").hidden = single;
         lbIndex = (i + frames.length) % frames.length;
         const img = frames[lbIndex].querySelector("img");
         lbImg.src = img.src;
         lbImg.alt = img.alt;
         document.getElementById("lbCount").textContent = `${pad(lbIndex + 1)} / ${pad(frames.length)}`;
       }
-      frames.forEach((f, i) =>
+      document.querySelectorAll(".frame").forEach((f) =>
         f.addEventListener("click", () => {
           lastFocus = f;
-          showSlide(i);
+          frames = [...f.closest(".strip, [data-gallery]").querySelectorAll(".frame")];
+          showSlide(frames.indexOf(f));
           lb.classList.add("open");
           document.body.style.overflow = "hidden";
           document.getElementById("lbClose").focus();
